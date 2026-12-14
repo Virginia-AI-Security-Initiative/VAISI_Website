@@ -5,33 +5,27 @@ import TeamMemberCard from "@/components/TeamMemberCard";
 const teamMembers = [
     {
         id: 1,
-        name: "Jason Chin",
-        title: "President",
-        imageSrc: "/team/jason.jpg"
-    },
-    {
-        id: 2,
-        name: "Seth Lifland",
-        title: "Vice President",
-        imageSrc: "/team/seth.jpeg"
-    },
-    {
-        id: 3,
         name: "Andrew Broughton",
         title: "Operations Co-lead",
         imageSrc: "/team/andrew.png"
     },
     {
-        id: 4,
+        id: 2,
         name: "Lily Egenrieder",
         title: "Operations Co-lead",
         imageSrc: "/team/VAISI_Logo.jpg"
     },
     {
-        id: 5,
+        id: 3,
         name: "Elias Krasny",
-        title: "Forecasting Lead",
-        imageSrc: "/team/VAISI_Logo.jpg"
+        title: "Co-President",
+        imageSrc: "/team/elias.jpeg"
+    },
+    {
+        id: 4,
+        name: "Nia Mucher",
+        title: "Co-President",
+        imageSrc: "/team/nia_mucher.jpg"
     }
 ];
 

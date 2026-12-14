@@ -16,14 +16,6 @@ const announcements: {
     link: string;
     hideOn?: string; // don't show on this page (the page it links to)
 }[] = [
-    {
-        id: "nikola-jurkovic-speaker-event-2026",
-        title: "Nikola Jurkovic Speaker Event",
-        summary: "Dec 3, 7:00 PM · Monroe 130 · Mellow Mushroom provided",
-        linkText: "RSVP",
-        link: "/events/nikola-jurkovic-speaker-event",
-        hideOn: "/events/nikola-jurkovic-speaker-event",
-    },
 ];
 
 const STORAGE_KEY = "vaisi-dismissed-announcements";

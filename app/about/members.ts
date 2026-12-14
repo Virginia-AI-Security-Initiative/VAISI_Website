@@ -17,18 +17,9 @@ export type MemberGroup = {
 export const teamMembers: MemberGroup[] = [
     { label: "Board", members: [
         {
-            id: 1,
-            name: "Seth Lifland",
-            title: "President",
-            imageSrc: "/team/seth.jpeg",
-            personalWebsiteUrl: "https://sethlifland.com/",
-            linkedinUrl: "https://www.linkedin.com/in/seth-lifland-8a604b326/",
-            chatUrl: "https://cal.com/seth-lifland"
-        },
-        {
             id: 2,
             name: "Nia Mucher",
-            title: "Vice President",
+            title: "Co-President",
             imageSrc: "/team/nia_mucher.jpg",
             linkedinUrl: "https://www.linkedin.com/in/nia-m-a50406379/",
             chatUrl: "https://outlook.office.com/bookwithme/user/ce671a40730e45f89d8baac38714e128@virginia.edu?anonymous&ismsaljsauthenabled&ep=bwmEmailSignature"
@@ -57,7 +48,7 @@ export const teamMembers: MemberGroup[] = [
         {
             id: 6,
             name: "Elias Krasny",
-            title: "Forecasting Lead",
+            title: "Co-President",
             imageSrc: "/team/elias.jpeg",
             linkedinUrl: "https://www.linkedin.com/in/elias-krasny-82b433305/"
         },
@@ -198,6 +189,17 @@ export const formerMembers: MemberGroup[] = [
         title: "Former Technical Team Co-Lead",
         imageSrc: "/former_team/charlie.jpeg",
         linkedinUrl: "https://www.linkedin.com/in/charlie-meyer-loves-you/"
+    },
+    ] },
+    { label: "Class of 2027", members: [
+    {
+        id: 1,
+        name: "Seth Lifland",
+        title: "Former President",
+        imageSrc: "/team/seth.jpeg",
+        personalWebsiteUrl: "https://sethlifland.com/",
+        linkedinUrl: "https://www.linkedin.com/in/seth-lifland-8a604b326/",
+        chatUrl: "https://cal.com/seth-lifland"
     },
     ] },
 ];
