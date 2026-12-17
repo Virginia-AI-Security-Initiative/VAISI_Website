@@ -30,6 +30,12 @@ ASSET_ROOT = ROOT / "public" / "research" / "articles"
 TWO_COLUMN_PDFS = {"dual-framework-ai-chip-smuggling"}
 
 PDFS = {
+    "ai-biorisks-state-capacity": "public/research/policy_briefs/Will Niermann, Guy Cardwell.pdf",
+    "insuring-the-ai-cyber-wave": "public/research/policy_briefs/Calvin Kwon, Hunter Sweeney.pdf",
+    "protections-against-bioweapon-development-act": "public/research/policy_briefs/Meneja Gautum, Kasia-Esmeralda Wasiak, Rory McGuire.pdf",
+    "ai-threat-sharing-and-resilience-act": "public/research/policy_briefs/Kwame Amponsah, Julian Yarborough, Joseph Jones.pdf",
+    "ai-early-warning-and-defense-act": "public/research/policy_briefs/Anish Pahari, Luke Davis, Jacob Javier.pdf",
+    "mandatory-reporting-ai-security-incidents": "public/research/policy_briefs/Landen Barth, Daniel Vizcaino.pdf",
     "ai-safety-investigation-act": "public/research/policy_briefs/Logan Bradley, Ishan Ajwani - AI Safety Investigation Act Brief.pdf",
     "making-ai-governable-for-americans-act": "public/research/policy_briefs/MAGA_Act_Policy_Brief (3) - Owen Watzlavick.pdf",
     "ai-market-structure-reform-act": "public/research/policy_briefs/AI Policy Hackathon - Ricardo Bruinton FINAL.pdf",
@@ -471,6 +477,69 @@ def rebuild_named_bibliography(
             "x": 0,
         })
     return rebuilt
+
+
+# Fall 2026 competition briefs: the PDFs set section titles in bold body-size text, so the
+# extractor folds them into paragraphs. Split them back out and drop the title/memo header.
+FALL_2026_SECTION_HEADINGS = {
+    "ai-biorisks-state-capacity": [
+        "Executive Summary", "The Problem", "Recommendation: Warp Speed II", "Procedure",
+        "Impact and Tradeoffs", "References",
+    ],
+    "insuring-the-ai-cyber-wave": [
+        "Executive Summary", "Problem Statement",
+        "Policy Recommendation: A Catastrophic Cyber Reinsurance Title",
+        "Implementation and Cost", "Trade-offs and Alternatives", "References",
+    ],
+    "protections-against-bioweapon-development-act": [
+        "Executive Summary", "Problem Scope", "Existing Policy", "Policy Recommendations",
+        "Feasibility", "References",
+    ],
+    "ai-threat-sharing-and-resilience-act": [
+        "Executive Summary", "Problem Statement", "Policy Recommendation",
+        "Implementation, Impacts & Trade-offs", "References",
+    ],
+    "ai-early-warning-and-defense-act": [
+        "Executive Summary", "Problem Statement",
+        "Policy Recommendation: The AI Early Warning and Defense Act",
+        "Implementation", "Impacts and Trade-offs", "References",
+    ],
+    "mandatory-reporting-ai-security-incidents": [
+        "Executive Summary", "Problem Statement", "Policy Recommendation", "Implementation",
+        "Costs Compared to the Status Quo", "Conclusion", "References",
+    ],
+}
+
+
+def split_fall_2026_sections(slug: str, blocks: list[dict[str, object]]) -> list[dict[str, object]]:
+    headings = FALL_2026_SECTION_HEADINGS[slug]
+    result: list[dict[str, object]] = []
+    for block in blocks:
+        text = str(block.get("text", ""))
+        if block.get("type") == "heading" or text in headings:
+            result.append({**block, "type": "heading"})
+            continue
+        pattern = re.compile(
+            r"(?:^|(?<=[.!?”\")\]\d])\s+|\s+(?=Executive Summary))(" + "|".join(re.escape(h) for h in headings) + r")(?=\s+[A-Z“\"(\[]|$)"
+        )
+        position = 0
+        for match in pattern.finditer(text):
+            before = text[position:match.start()].strip()
+            if before:
+                result.append({**block, "text": before})
+            result.append({**block, "type": "heading", "text": match.group(1)})
+            position = match.end()
+        rest = text[position:].strip()
+        if rest:
+            result.append({**block, "text": rest})
+    # Everything before the first "Executive Summary" heading is the title or memo header.
+    start = next(
+        (i for i, block in enumerate(result)
+         if block.get("type") == "heading" and block.get("text") == "Executive Summary"),
+        0,
+    )
+    result = result[start:]
+    return result
 
 
 def postprocess_pdf(slug: str, blocks: list[dict[str, object]]) -> list[dict[str, object]]:
@@ -940,6 +1009,8 @@ def extract_pdf(
                 )
     if asset_slug:
         blocks = postprocess_pdf(asset_slug, blocks)
+        if asset_slug in FALL_2026_SECTION_HEADINGS:
+            blocks = split_fall_2026_sections(asset_slug, blocks)
     plain_text = " ".join(pages)
     for block in blocks:
         block.pop("top", None)
