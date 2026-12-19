@@ -32,7 +32,7 @@ TWO_COLUMN_PDFS = {"dual-framework-ai-chip-smuggling"}
 PDFS = {
     "ai-biorisks-state-capacity": "public/research/policy_briefs/Will Niermann, Guy Cardwell.pdf",
     "insuring-the-ai-cyber-wave": "public/research/policy_briefs/Calvin Kwon, Hunter Sweeney.pdf",
-    "protections-against-bioweapon-development-act": "public/research/policy_briefs/Meneja Gautum, Kasia-Esmeralda Wasiak, Rory McGuire.pdf",
+    "protections-against-bioweapon-development-act": "public/research/policy_briefs/Meneja Gautam, Kasia-Esmeralda Wasiak, Rory McGuire.pdf",
     "ai-threat-sharing-and-resilience-act": "public/research/policy_briefs/Kwame Amponsah, Julian Yarborough, Joseph Jones.pdf",
     "ai-early-warning-and-defense-act": "public/research/policy_briefs/Anish Pahari, Luke Davis, Jacob Javier.pdf",
     "mandatory-reporting-ai-security-incidents": "public/research/policy_briefs/Landen Barth, Daniel Vizcaino.pdf",
