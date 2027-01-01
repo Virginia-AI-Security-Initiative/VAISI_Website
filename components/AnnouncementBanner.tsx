@@ -16,6 +16,13 @@ const announcements: {
     link: string;
     hideOn?: string; // don't show on this page (the page it links to)
 }[] = [
+    {
+        id: "fellowship-applications-open-spring-2027",
+        title: "Fellowship Applications Open",
+        summary: "Apply by February 1 for our upcoming Intro to AI Safety and AI Policy fellowships!",
+        link: "https://airtable.com/appM8XoHX2voW3LQe/pag7pdRcPx9uhaRnF/form",
+        linkText: "Apply here",
+    },
 ];
 
 const STORAGE_KEY = "vaisi-dismissed-announcements";
